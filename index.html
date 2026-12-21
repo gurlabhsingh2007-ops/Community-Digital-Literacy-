@@ -1,329 +1,481 @@
 <!DOCTYPE html>
-<html lang="en" class="scroll-smooth">
+<html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Community-Based Digital Literacy &amp; Skill Development</title>
-  <!-- Google Fonts: Inter & Plus Jakarta Sans -->
+  <title>Community Digital Literacy for the Development of India</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
-  <!-- Tailwind CSS -->
-  <script src="https://cdn.tailwindcss.com"></script>
-  <script>
-    tailwind.config = {
-      theme: {
-        extend: {
-          colors: {
-            cream: '#FDF8F0',
-            'cream-dark': '#F4EBD9',
-            terracotta: '#D96B43',
-            'terracotta-dark': '#B85430',
-            amber: '#F0B35E',
-            sage: '#7CB38E',
-            teal: '#2E7D82',
-            espresso: '#3D2C24',
-            'espresso-muted': '#6B564A',
-          },
-          fontFamily: {
-            sans: ['Inter', 'sans-serif'],
-            display: ['Plus Jakarta Sans', 'Inter', 'sans-serif'],
-          }
-        }
-      }
-    };
-  </script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <style>
+    :root {
+      --bg: #FDF8F0;
+      --surface: #FFFFFF;
+      --primary: #D96B43;
+      --secondary: #2E7D82;
+      --accent: #F0B35E;
+      --green: #3E8E63;
+      --text: #2D221E;
+      --muted: #6A5A52;
+      --border: #E8DDD0;
+      --danger: #B93829;
+      --ok: #1E7A4C;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
     body {
-      background-color: #FDF8F0;
-      color: #3D2C24;
-      font-family: 'Inter', sans-serif;
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
     }
-    h1, h2, h3, h4 {
-      font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
+
+    /* Sticky Nav */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(253, 248, 240, 0.94);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
     }
-    .bar-fill {
-      transition: width 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+    .nav-wrap {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 0.75rem 1.25rem;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
     }
-    .pathway-panel {
-      animation: fadeIn 0.35s ease;
+    .brand {
+      font-weight: 800;
+      font-size: 1rem;
+      color: var(--text);
+      text-decoration: none;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
     }
-    @keyframes fadeIn {
-      from { opacity: 0; transform: translateY(6px); }
-      to { opacity: 1; transform: translateY(0); }
+    .brand-dot {
+      width: 10px; height: 10px; border-radius: 50%; background: var(--primary);
+    }
+    nav { display: flex; flex-wrap: wrap; gap: 0.85rem; font-size: 0.9rem; }
+    nav a { color: var(--muted); text-decoration: none; font-weight: 500; }
+    nav a:hover { color: var(--primary); }
+    .lang-bar { display: flex; gap: 0.35rem; }
+    .lang-btn {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      padding: 0.3rem 0.65rem;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .lang-btn.active {
+      background: var(--secondary);
+      color: #fff;
+      border-color: var(--secondary);
+    }
+
+    /* Layout */
+    .container { max-width: 1120px; margin: 0 auto; padding: 2.5rem 1.25rem; }
+    section { padding: 2.25rem 0; }
+    h1 { font-size: clamp(1.9rem, 4vw, 2.9rem); line-height: 1.15; letter-spacing: -0.02em; }
+    h2 { font-size: clamp(1.45rem, 2.8vw, 2rem); margin-bottom: 0.6rem; }
+    p.lead { color: var(--muted); font-size: 1.05rem; max-width: 62ch; }
+
+    /* Hero */
+    .hero {
+      display: grid;
+      grid-template-columns: 1.35fr 1fr;
+      gap: 1.5rem;
+      align-items: center;
+      padding-top: 1.5rem;
+    }
+    .pill {
+      display: inline-block;
+      background: #FDECE4;
+      color: var(--primary);
+      font-weight: 700;
+      font-size: 0.8rem;
+      padding: 0.3rem 0.75rem;
+      border-radius: 999px;
+      margin-bottom: 0.9rem;
+    }
+    .cta-row { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 1.25rem; }
+    .btn {
+      display: inline-block;
+      padding: 0.75rem 1.2rem;
+      border-radius: 10px;
+      font-weight: 600;
+      text-decoration: none;
+      border: none;
+      cursor: pointer;
+      font-size: 0.95rem;
+    }
+    .btn-primary { background: var(--primary); color: #fff; }
+    .btn-secondary { background: var(--surface); color: var(--text); border: 1px solid var(--border); }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 1.35rem;
+      box-shadow: 0 6px 24px rgba(45, 34, 30, 0.04);
+    }
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.15rem; margin-top: 1.1rem; }
+    .grid-4 { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1rem; margin-top: 1.1rem; }
+
+    /* Scam Simulator */
+    .scenario-box {
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 1.15rem;
+      background: #FFFDF9;
+      margin-top: 1rem;
+    }
+    .scenario-tag { font-size: 0.78rem; font-weight: 700; color: var(--secondary); text-transform: uppercase; }
+    .scenario-msg { font-size: 1.05rem; font-weight: 600; margin: 0.5rem 0 0.9rem; }
+    .choice-row { display: flex; flex-wrap: wrap; gap: 0.6rem; }
+    .feedback {
+      margin-top: 0.9rem;
+      padding: 0.85rem 1rem;
+      border-radius: 10px;
+      font-size: 0.93rem;
+      display: none;
+    }
+    .feedback.show { display: block; }
+    .feedback.good { background: #E7F6ED; color: var(--ok); border: 1px solid #B7E4C7; }
+    .feedback.bad { background: #FDECEA; color: var(--danger); border: 1px solid #F5C2BC; }
+
+    /* Pathway Tabs */
+    .tabs { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 1rem; }
+    .tab {
+      padding: 0.55rem 1rem;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .tab.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+
+    /* Checklist & Form */
+    ul.checklist { list-style: none; display: grid; gap: 0.55rem; margin-top: 0.75rem; }
+    ul.checklist li { display: flex; gap: 0.55rem; align-items: flex-start; font-size: 0.95rem; }
+    .form-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 0.9rem; margin-top: 1rem; }
+    label { display: block; font-size: 0.85rem; font-weight: 600; margin-bottom: 0.3rem; }
+    input, select, textarea {
+      width: 100%;
+      padding: 0.65rem 0.75rem;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      font-family: inherit;
+      background: #fff;
+    }
+    .stat-strip { display: flex; flex-wrap: wrap; gap: 1rem; margin-top: 1rem; }
+    .stat { background: #F6EFE4; padding: 0.75rem 1rem; border-radius: 12px; min-width: 150px; }
+    .stat strong { font-size: 1.4rem; display: block; color: var(--secondary); }
+
+    /* Bars */
+    .bar-row { margin-top: 0.85rem; }
+    .bar-label { display: flex; justify-content: space-between; font-size: 0.9rem; font-weight: 600; margin-bottom: 0.25rem; }
+    .bar-track { height: 12px; background: #EFE6D8; border-radius: 999px; overflow: hidden; display: flex; }
+    .bar-before { background: var(--accent); height: 100%; }
+    .bar-after { background: var(--secondary); height: 100%; }
+
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 1.5rem 1.25rem;
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+
+    @media (max-width: 820px) {
+      .hero { grid-template-columns: 1fr; }
+    }
+    @media print {
+      header, .cta-row, .lang-bar, #survey-section, .no-print { display: none !important; }
+      body { background: #fff; }
     }
   </style>
 </head>
-<body class="bg-cream text-espresso antialiased selection:bg-amber/40 selection:text-espresso">
-
-  <!-- Sticky Top Navigation Bar -->
-  <header class="sticky top-0 z-50 bg-cream/95 backdrop-blur-md border-b border-espresso/10 shadow-sm">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
-      <a href="#overview" class="flex items-center gap-2.5 group">
-        <span class="w-9 h-9 rounded-xl bg-terracotta text-white flex items-center justify-center font-display font-extrabold text-lg shadow-sm group-hover:scale-105 transition-transform">
-          D
-        </span>
-        <span class="font-display font-bold text-espresso text-sm sm:text-base leading-tight">
-          Digital Literacy<br class="hidden sm:block" />
-          <span class="text-xs font-medium text-espresso-muted hidden sm:inline">Community Initiative</span>
-        </span>
-      </a>
-
-      <!-- Desktop Nav -->
-      <nav class="hidden md:flex items-center gap-1 lg:gap-2">
-        <a href="#overview" class="px-3 py-2 rounded-lg text-sm font-medium text-espresso hover:bg-cream-dark hover:text-terracotta transition">Overview</a>
-        <a href="#problem" class="px-3 py-2 rounded-lg text-sm font-medium text-espresso hover:bg-cream-dark hover:text-terracotta transition">Problem</a>
-        <a href="#solutions" class="px-3 py-2 rounded-lg text-sm font-medium text-espresso hover:bg-cream-dark hover:text-terracotta transition">Solutions</a>
-        <a href="#pathway" class="px-3 py-2 rounded-lg text-sm font-medium text-espresso hover:bg-cream-dark hover:text-terracotta transition">Pathway</a>
-        <a href="#survey" class="px-3 py-2 rounded-lg text-sm font-medium text-espresso hover:bg-cream-dark hover:text-terracotta transition">Survey</a>
-        <a href="#results" class="px-3 py-2 rounded-lg text-sm font-medium text-espresso hover:bg-cream-dark hover:text-terracotta transition">Results</a>
-        <a href="#report" class="px-3 py-2 rounded-lg text-sm font-medium text-espresso hover:bg-cream-dark hover:text-terracotta transition">Report</a>
+<body>
+  <header>
+    <div class="nav-wrap">
+      <a class="brand" href="#top"><span class="brand-dot"></span>Digital Saathi India</a>
+      <nav>
+        <a href="#scam-sim">UPI Safety</a>
+        <a href="#portals">Portals</a>
+        <a href="#pathway">Pathway</a>
+        <a href="#cheatsheet">Cheat Sheet</a>
+        <a href="#survey-section">Feedback</a>
       </nav>
-
-      <!-- Mobile Menu Toggle -->
-      <button id="mobileMenuBtn" class="md:hidden p-2 rounded-lg text-espresso hover:bg-cream-dark transition" aria-label="Toggle Menu">
-        <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-          <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
-        </svg>
-      </button>
-    </div>
-
-    <!-- Mobile Nav Drawer -->
-    <div id="mobileMenu" class="hidden md:hidden border-t border-espresso/10 bg-cream px-4 py-3 space-y-1">
-      <a href="#overview" class="block px-3 py-2 rounded-lg text-sm font-medium text-espresso hover:bg-cream-dark">Overview</a>
-      <a href="#problem" class="block px-3 py-2 rounded-lg text-sm font-medium text-espresso hover:bg-cream-dark">Problem</a>
-      <a href="#solutions" class="block px-3 py-2 rounded-lg text-sm font-medium text-espresso hover:bg-cream-dark">Solutions</a>
-      <a href="#pathway" class="block px-3 py-2 rounded-lg text-sm font-medium text-espresso hover:bg-cream-dark">Pathway</a>
-      <a href="#survey" class="block px-3 py-2 rounded-lg text-sm font-medium text-espresso hover:bg-cream-dark">Survey</a>
-      <a href="#results" class="block px-3 py-2 rounded-lg text-sm font-medium text-espresso hover:bg-cream-dark">Results</a>
-      <a href="#report" class="block px-3 py-2 rounded-lg text-sm font-medium text-espresso hover:bg-cream-dark">Report</a>
+      <div class="lang-bar" role="group" aria-label="Language toggle">
+        <button class="lang-btn active" data-lang="en">EN</button>
+        <button class="lang-btn" data-lang="hi">हिं</button>
+        <button class="lang-btn" data-lang="mr">मराठी</button>
+      </div>
     </div>
   </header>
 
-  <main>
-    <!-- 1. Hero / Title Section -->
-    <section id="overview" class="relative overflow-hidden py-14 sm:py-20 lg:py-24">
-      <!-- Subtle warm decorative blobs -->
-      <div class="pointer-events-none absolute -top-24 -right-24 w-96 h-96 rounded-full bg-amber/25 blur-3xl"></div>
-      <div class="pointer-events-none absolute bottom-0 -left-24 w-80 h-80 rounded-full bg-sage/25 blur-3xl"></div>
+  <main id="top" class="container">
+    <section class="hero">
+      <div>
+        <span class="pill" data-i18n="pill">Digital India · Community-Led Inclusion</span>
+        <h1 data-i18n="heroTitle">Community Digital Literacy for the Development of India</h1>
+        <p class="lead" data-i18n="heroSub">
+          Practical, local-language guidance for safe UPI payments, government portals, cyber fraud prevention, and neighborhood skill hubs.
+        </p>
+        <div class="cta-row">
+          <a class="btn btn-primary" href="#scam-sim" data-i18n="ctaSim">Try UPI Scam Simulator</a>
+          <button class="btn btn-secondary" onclick="window.print()" data-i18n="ctaPrint">Print Cheat Sheet</button>
+        </div>
+      </div>
+      <div class="card">
+        <strong style="color:var(--secondary);">Why It Matters for Bharat</strong>
+        <ul class="checklist">
+          <li>✓ <strong>Access gap:</strong> Phones reach homes, but patient guidance lags.</li>
+          <li>✓ <strong>Trust gap:</strong> Fear of fraud stops first-time UPI &amp; portal users.</li>
+          <li>✓ <strong>Language gap:</strong> Regional cues boost retention across wards &amp; villages.</li>
+        </ul>
+      </div>
+    </section>
 
-      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative">
-        <div class="grid lg:grid-cols-12 gap-10 lg:gap-12 items-center">
-          <div class="lg:col-span-7 space-y-6">
-            <span class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-amber/25 text-espresso font-semibold text-xs sm:text-sm tracking-wide">
-              <span class="w-2 h-2 rounded-full bg-terracotta"></span>
-              Community Action Project
-            </span>
-            <h1 class="text-3xl sm:text-5xl lg:text-[3.35rem] font-extrabold text-espresso leading-[1.12] tracking-tight">
-              Community-Based <span class="text-terracotta">Digital Literacy</span> and Skill Development
-            </h1>
-            <p class="text-lg sm:text-xl text-espresso-muted max-w-2xl leading-relaxed">
-              Bringing everyone online, one neighbourhood at a time. Empowering women, elders, and first-generation learners with local-language, hands-on digital confidence.
-            </p>
-
-            <!-- Presenter Card -->
-            <div class="bg-white/90 border border-espresso/10 rounded-2xl p-5 shadow-md max-w-2xl">
-              <p class="text-xs font-bold uppercase tracking-wider text-teal mb-3">Presented By</p>
-              <div class="grid grid-cols-2 sm:grid-cols-3 gap-4 text-sm">
-                <div>
-                  <p class="text-xs text-espresso-muted">Name</p>
-                  <p class="font-bold text-espresso">Gurlab Singh Chima</p>
-                </div>
-                <div>
-                  <p class="text-xs text-espresso-muted">Semester</p>
-                  <p class="font-bold text-espresso">1</p>
-                </div>
-                <div>
-                  <p class="text-xs text-espresso-muted">Division</p>
-                  <p class="font-bold text-espresso">IT D</p>
-                </div>
-                <div>
-                  <p class="text-xs text-espresso-muted">Roll No.</p>
-                  <p class="font-bold text-espresso">D-44</p>
-                </div>
-                <div class="col-span-2 sm:col-span-2">
-                  <p class="text-xs text-espresso-muted">ID No.</p>
-                  <p class="font-bold text-espresso">TU4F2627046</p>
-                </div>
-              </div>
-            </div>
-
-            <div class="flex flex-wrap gap-3 pt-2">
-              <a href="#pathway" class="px-6 py-3 rounded-xl bg-terracotta hover:bg-terracotta-dark text-white font-semibold shadow-md transition">
-                Explore Skill Pathway
-              </a>
-              <a href="#survey" class="px-6 py-3 rounded-xl bg-white hover:bg-cream-dark text-espresso border border-espresso/15 font-semibold shadow-sm transition">
-                Take Feedback Survey
-              </a>
-            </div>
+    <!-- Interactive Scam vs Safe UPI Simulator -->
+    <section id="scam-sim">
+      <h2>Safe UPI &amp; Scam-Spotter Simulator</h2>
+      <p class="lead">Practice spotting real fraud patterns before paying or sharing details.</p>
+      <div class="card">
+        <div class="tabs" id="scenario-tabs"></div>
+        <div class="scenario-box">
+          <div class="scenario-tag" id="sc-tag"></div>
+          <div class="scenario-msg" id="sc-msg"></div>
+          <div class="choice-row">
+            <button class="btn btn-primary" onclick="answerScenario(true)">Safe — Proceed</button>
+            <button class="btn btn-secondary" onclick="answerScenario(false)">Scam — Block &amp; Report</button>
           </div>
-
-          <!-- Warm Community SVG Illustration -->
-          <div class="lg:col-span-5">
-            <div class="bg-gradient-to-br from-amber/30 via-cream-dark to-sage/20 rounded-3xl p-6 sm:p-8 border border-espresso/10 shadow-lg">
-              <svg viewBox="0 0 420 320" class="w-full h-auto rounded-2xl" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Warm illustration of community members learning digital skills together">
-                <rect width="420" height="320" rx="20" fill="#FCEFD9" />
-                <!-- Sun -->
-                <circle cx="325" cy="82" r="56" fill="#F0B35E" opacity="0.35" />
-                <circle cx="325" cy="82" r="36" fill="#F0B35E" opacity="0.7" />
-                <!-- Rolling Hills -->
-                <path d="M0,220 Q120,165 240,220 T420,205 L420,320 L0,320 Z" fill="#F0C78E" />
-                <path d="M120,255 Q270,175 420,235 L420,320 L120,320 Z" fill="#E39E63" />
-                <!-- Person 1 -->
-                <rect x="65" y="168" width="48" height="68" rx="18" fill="#D96B43" />
-                <circle cx="89" cy="145" r="21" fill="#F1C29B" />
-                <path d="M68,142 Q89,115 110,142 Z" fill="#3D2C24" />
-                <!-- Person 2 -->
-                <rect x="135" y="176" width="44" height="60" rx="16" fill="#2E7D82" />
-                <circle cx="157" cy="154" r="19" fill="#E5B084" />
-                <path d="M138,150 Q157,128 176,150 Z" fill="#3D2C24" />
-                <!-- Person 3 -->
-                <rect x="215" y="162" width="52" height="74" rx="20" fill="#7CB38E" />
-                <circle cx="241" cy="138" r="21" fill="#F1C29B" />
-                <path d="M220,134 Q241,110 262,134 Z" fill="#1E293B" />
-                <!-- Person 4 -->
-                <rect x="290" y="176" width="44" height="60" rx="16" fill="#F0B35E" />
-                <circle cx="312" cy="154" r="19" fill="#C98F63" />
-                <path d="M293,150 Q312,128 331,150 Z" fill="#3D2C24" />
-                <!-- Laptop -->
-                <rect x="115" y="218" width="88" height="54" rx="7" fill="#3D2C24" />
-                <rect x="122" y="225" width="74" height="40" rx="4" fill="#FDF8F0" />
-                <rect x="131" y="236" width="38" height="6" rx="3" fill="#F0B35E" />
-                <rect x="131" y="248" width="52" height="6" rx="3" fill="#D96B43" />
-                <rect x="103" y="272" width="112" height="8" rx="4" fill="#6B564A" />
-                <!-- Smartphone -->
-                <rect x="262" y="228" width="36" height="58" rx="7" fill="#3D2C24" />
-                <rect x="267" y="234" width="26" height="46" rx="4" fill="#FDF8F0" />
-                <circle cx="280" cy="257" r="7" fill="#D96B43" />
-              </svg>
-            </div>
-          </div>
+          <div class="feedback" id="sc-feedback"></div>
         </div>
       </div>
     </section>
 
-    <!-- 2. What is Digital Literacy? -->
-    <section class="py-16 bg-cream-dark/60 border-y border-espresso/10">
-      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div class="max-w-3xl mb-10">
-          <p class="text-sm font-bold uppercase tracking-wider text-teal mb-2">Foundation for Learning, Work &amp; Civic Life</p>
-          <h2 class="text-3xl sm:text-4xl font-extrabold text-espresso mb-4">What is Digital Literacy?</h2>
-          <p class="text-base sm:text-lg text-espresso-muted leading-relaxed">
-            Digital literacy is the ability to find, evaluate, create and communicate information using digital devices and the internet safely and confidently. Community-based programmes deliver this learning locally, in trusted spaces, in the learners' own language.
-          </p>
+    <!-- Government Portals & Schemes -->
+    <section id="portals">
+      <h2>Everyday Government Portal Walkthroughs</h2>
+      <p class="lead">Step-by-step checklists for the services learners struggle with most.</p>
+      <div class="grid-4">
+        <div class="card">
+          <h3>DigiLocker</h3>
+          <p style="color:var(--muted);font-size:0.92rem;margin-top:0.4rem;">Store Aadhaar, PAN, marksheets, and driving licences digitally.</p>
+          <ul class="checklist">
+            <li>1. Verify via mobile OTP only.</li>
+            <li>2. Fetch issued documents from official issuers.</li>
+            <li>3. Never share PIN on calls.</li>
+          </ul>
         </div>
-
-        <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
-          <div class="bg-white rounded-2xl p-6 border border-espresso/10 shadow-sm hover:shadow-md transition">
-            <div class="w-12 h-12 rounded-xl bg-terracotta/15 text-terracotta flex items-center justify-center mb-4 font-bold text-xl">1</div>
-            <h3 class="text-lg font-bold text-espresso mb-2">Basic Skills</h3>
-            <p class="text-sm text-espresso-muted">Using a phone, email, and browsing the internet with confidence.</p>
-          </div>
-          <div class="bg-white rounded-2xl p-6 border border-espresso/10 shadow-sm hover:shadow-md transition">
-            <div class="w-12 h-12 rounded-xl bg-teal/15 text-teal flex items-center justify-center mb-4 font-bold text-xl">2</div>
-            <h3 class="text-lg font-bold text-espresso mb-2">Everyday Services</h3>
-            <p class="text-sm text-espresso-muted">UPI payments, government portals, and telehealth access.</p>
-          </div>
-          <div class="bg-white rounded-2xl p-6 border border-espresso/10 shadow-sm hover:shadow-md transition">
-            <div class="w-12 h-12 rounded-xl bg-sage/20 text-emerald-800 flex items-center justify-center mb-4 font-bold text-xl">3</div>
-            <h3 class="text-lg font-bold text-espresso mb-2">Safety</h3>
-            <p class="text-sm text-espresso-muted">Spotting scams, avoiding fraud, and protecting personal privacy.</p>
-          </div>
-          <div class="bg-white rounded-2xl p-6 border border-espresso/10 shadow-sm hover:shadow-md transition">
-            <div class="w-12 h-12 rounded-xl bg-amber/30 text-espresso flex items-center justify-center mb-4 font-bold text-xl">4</div>
-            <h3 class="text-lg font-bold text-espresso mb-2">Career Skills</h3>
-            <p class="text-sm text-espresso-muted">Office tools, freelancing, and e-commerce for livelihood growth.</p>
-          </div>
+        <div class="card">
+          <h3>Ayushman / Health</h3>
+          <p style="color:var(--muted);font-size:0.92rem;margin-top:0.4rem;">Check eligibility and locate empanelled hospitals safely.</p>
+          <ul class="checklist">
+            <li>1. Use official <code>.gov.in</code> portals.</li>
+            <li>2. Keep family ID &amp; ration details ready.</li>
+            <li>3. Ask a Digital Saathi at the CSC desk.</li>
+          </ul>
         </div>
-      </div>
-    </section>
-
-    <!-- 3. Problem Statement & Key Barriers -->
-    <section id="problem" class="py-16 sm:py-20">
-      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div class="max-w-4xl mb-12">
-          <p class="text-sm font-bold uppercase tracking-wider text-terracotta mb-2">Understanding the Need</p>
-          <h2 class="text-3xl sm:text-4xl font-extrabold text-espresso mb-4">Problem Statement</h2>
-          <p class="text-base sm:text-lg text-espresso-muted leading-relaxed bg-white p-6 rounded-2xl border-l-4 border-terracotta shadow-sm">
-            Many people in low-income, rural and semi-urban communities, especially women, elders and first-generation learners, have access to smartphones but lack the skills, confidence and guidance to use digital tools safely and productively. This limits their access to education, jobs, financial services and government benefits, and leaves them open to online fraud.
-          </p>
+        <div class="card">
+          <h3>Scholarships &amp; DBT</h3>
+          <p style="color:var(--muted);font-size:0.92rem;margin-top:0.4rem;">Track direct benefit transfers and NPCI bank seeding.</p>
+          <ul class="checklist">
+            <li>1. Confirm Aadhaar-bank mapping.</li>
+            <li>2. Save acknowledgement PDFs.</li>
+            <li>3. Check deadlines before peak rush.</li>
+          </ul>
         </div>
-
-        <!-- 3 Gap Cards -->
-        <div class="grid md:grid-cols-3 gap-6 mb-14">
-          <div class="bg-teal/10 border border-teal/25 rounded-2xl p-6">
-            <h3 class="text-xl font-bold text-teal mb-2">Access Gap</h3>
-            <p class="text-sm text-espresso leading-relaxed">Devices and data exist, but training does not reach the people who need it most.</p>
-          </div>
-          <div class="bg-amber/20 border border-amber/40 rounded-2xl p-6">
-            <h3 class="text-xl font-bold text-espresso mb-2">Skills Gap</h3>
-            <p class="text-sm text-espresso leading-relaxed">Formal courses are costly, English-heavy and far from home, so learners drop out.</p>
-          </div>
-          <div class="bg-terracotta/10 border border-terracotta/25 rounded-2xl p-6">
-            <h3 class="text-xl font-bold text-terracotta-dark mb-2">Trust Gap</h3>
-            <p class="text-sm text-espresso leading-relaxed">Fear of fraud and of making mistakes keeps many from trying online services.</p>
-          </div>
-        </div>
-
-        <!-- 6 Numbered Barrier Cards -->
-        <h3 class="text-2xl font-bold text-espresso mb-6">Key Barriers Faced</h3>
-        <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
-          <div class="bg-white rounded-2xl p-5 border border-espresso/10 shadow-sm flex items-start gap-4">
-            <span class="w-10 h-10 shrink-0 rounded-full bg-terracotta text-white font-bold flex items-center justify-center">1</span>
-            <div>
-              <h4 class="font-bold text-espresso">Language</h4>
-              <p class="text-sm text-espresso-muted">Content mostly in English</p>
-            </div>
-          </div>
-          <div class="bg-white rounded-2xl p-5 border border-espresso/10 shadow-sm flex items-start gap-4">
-            <span class="w-10 h-10 shrink-0 rounded-full bg-amber text-espresso font-bold flex items-center justify-center">2</span>
-            <div>
-              <h4 class="font-bold text-espresso">Cost</h4>
-              <p class="text-sm text-espresso-muted">Courses, data and devices</p>
-            </div>
-          </div>
-          <div class="bg-white rounded-2xl p-5 border border-espresso/10 shadow-sm flex items-start gap-4">
-            <span class="w-10 h-10 shrink-0 rounded-full bg-teal text-white font-bold flex items-center justify-center">3</span>
-            <div>
-              <h4 class="font-bold text-espresso">Time</h4>
-              <p class="text-sm text-espresso-muted">Work and household duties</p>
-            </div>
-          </div>
-          <div class="bg-white rounded-2xl p-5 border border-espresso/10 shadow-sm flex items-start gap-4">
-            <span class="w-10 h-10 shrink-0 rounded-full bg-sage text-espresso font-bold flex items-center justify-center">4</span>
-            <div>
-              <h4 class="font-bold text-espresso">Awareness</h4>
-              <p class="text-sm text-espresso-muted">Not knowing what is useful</p>
-            </div>
-          </div>
-          <div class="bg-white rounded-2xl p-5 border border-espresso/10 shadow-sm flex items-start gap-4">
-            <span class="w-10 h-10 shrink-0 rounded-full bg-terracotta text-white font-bold flex items-center justify-center">5</span>
-            <div>
-              <h4 class="font-bold text-espresso">Confidence</h4>
-              <p class="text-sm text-espresso-muted">Fear of mistakes and scams</p>
-            </div>
-          </div>
-          <div class="bg-white rounded-2xl p-5 border border-espresso/10 shadow-sm flex items-start gap-4">
-            <span class="w-10 h-10 shrink-0 rounded-full bg-teal text-white font-bold flex items-center justify-center">6</span>
-            <div>
-              <h4 class="font-bold text-espresso">Trainers</h4>
-              <p class="text-sm text-espresso-muted">Few local, patient teachers</p>
-            </div>
-          </div>
+        <div class="card">
+          <h3>Ward &amp; Panchayat</h3>
+          <p style="color:var(--muted);font-size:0.92rem;margin-top:0.4rem;">Local certificates, grievance tickets, and civic updates.</p>
+          <ul class="checklist">
+            <li>1. Note ticket/reference ID.</li>
+            <li>2. Attach clear photos when reporting.</li>
+            <li>3. Follow up at local Setu/ward office.</li>
+          </ul>
         </div>
       </div>
     </section>
 
-    <!-- 4. Proposed Solutions -->
-    <section id="solutions" class="py-16 bg-cream-dark/60 border-y border-espresso/10">
-      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div class="max-w-3xl mb-10">
-          <p class="text-sm font-bold uppercase tracking-wider text-teal mb-2">Actionable Approach</p>
-          <h2 class="text-3xl sm:text-4xl font-extrabold text-espresso mb-3">Proposed Solutions</h2>
-          <p class="text-base sm:text-lg text-espresso-muted">A community-owned, learn-by-doing model built around trust, local language, and hands-on confidence.</p>
+    <!-- 4-Level Pathway -->
+    <section id="pathway">
+      <h2>4-Level Skill Development Pathway</h2>
+      <p class="lead">Weekend peer-mentored batches (4–6 weeks per level) from first click to livelihood.</p>
+      <div class="card">
+        <div class="tabs">
+          <button class="tab active" onclick="showLevel(0, this)">Level 1: Basics</button>
+          <button class="tab" onclick="showLevel(1, this)">Level 2: Services</button>
+          <button class="tab" onclick="showLevel(2, this)">Level 3: Office &amp; Work</button>
+          <button class="tab" onclick="showLevel(3, this)">Level 4: Livelihood</button>
         </div>
+        <div id="level-detail" style="margin-top:1rem;"></div>
+      </div>
+    </section>
 
-        <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
-          <div class="bg-white rounded-2xl p-6 border border-espresso/10 shadow-sm hover:-translate-y-0.5 transition">
-            <span class="inline-block px-3 py-1 rounded-full bg-terracotta/15 text-terracotta text-xs font-bold mb-3">Mentorship</span>
-            <h3 class="text-lg font-bold text-espresso mb-2">Digital Saathi Volunteer
+    <!-- Printable Cheat Sheet & Sample Impact -->
+    <section id="cheatsheet" class="grid-2">
+      <div class="card">
+        <h2>Digital Saathi Cheat Sheet</h2>
+        <p style="color:var(--muted);font-size:0.92rem;">Pin this checklist in libraries, NSS camps, and community halls.</p>
+        <ul class="checklist">
+          <li>• <strong>UPI PIN is only for sending money</strong>—never to receive refunds.</li>
+          <li>• <strong>Ignore APK files</strong> sent on WhatsApp claiming to be bank or RTO apps.</li>
+          <li>• <strong>Check URLs</strong> for official <code>.gov.in</code> / <code>nic.in</code> domains.</li>
+          <li>• <strong>Helpline:</strong> Dial <strong>1930</strong> (India Cybercrime Helpline) immediately.</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h2>Before vs. After Batch Snapshot (Sample)</h2>
+        <p style="color:var(--muted);font-size:0.92rem;">Replace with your live Google Form export after each batch.</p>
+        <div class="bar-row">
+          <div class="bar-label"><span>Independent UPI</span><span>38% → 74%</span></div>
+          <div class="bar-track"><div class="bar-before" style="width:38%"></div><div class="bar-after" style="width:36%"></div></div>
+        </div>
+        <div class="bar-row">
+          <div class="bar-label"><span>Government Portals</span><span>22% → 58%</span></div>
+          <div class="bar-track"><div class="bar-before" style="width:22%"></div><div class="bar-after" style="width:36%"></div></div>
+        </div>
+        <div class="bar-row">
+          <div class="bar-label"><span>Job Search Online</span><span>27% → 61%</span></div>
+          <div class="bar-track"><div class="bar-before" style="width:27%"></div><div class="bar-after" style="width:34%"></div></div>
+        </div>
+        <div class="bar-row">
+          <div class="bar-label"><span>Fraud Confidence</span><span>31% → 69%</span></div>
+          <div class="bar-track"><div class="bar-before" style="width:31%"></div><div class="bar-after" style="width:38%"></div></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Feedback Survey -->
+    <section id="survey-section">
+      <h2>Community Feedback Log (Local Demo)</h2>
+      <p class="lead">Collect baseline or post-batch responses in your browser (<code>localStorage</code>).</p>
+      <form class="card" id="feedback-form">
+        <div class="form-grid">
+          <div>
+            <label for="locality">Ward / Locality (Optional)</label>
+            <input id="locality" placeholder="e.g., Nerul Sector 22" />
+          </div>
+          <div>
+            <label for="lang-pref">Preferred Language</label>
+            <select id="lang-pref">
+              <option>Marathi</option>
+              <option>Hindi</option>
+              <option>English</option>
+            </select>
+          </div>
+          <div>
+            <label for="barrier">Biggest Difficulty</label>
+            <select id="barrier">
+              <option>Fear of fraud</option>
+              <option>Language</option>
+              <option>Government portals</option>
+              <option>No patient trainer</option>
+            </select>
+          </div>
+          <div>
+            <label for="rating">Session Rating (1–5)</label>
+            <select id="rating">
+              <option>5</option><option>4</option><option>3</option><option>2</option><option>1</option>
+            </select>
+          </div>
+        </div>
+        <div style="margin-top:0.9rem;">
+          <label for="notes">Suggestions / Comments</label>
+          <textarea id="notes" rows="2" placeholder="Which topic should the next batch cover?"></textarea>
+        </div>
+        <div class="cta-row">
+          <button class="btn btn-primary" type="submit">Save Response</button>
+          <button class="btn btn-secondary" type="button" onclick="clearResponses()">Reset Local Count</button>
+        </div>
+        <div class="stat-strip">
+          <div class="stat"><strong id="resp-count">0</strong><span>Saved Responses</span></div>
+          <div class="stat"><strong id="top-barrier">—</strong><span>Top Reported Barrier</span></div>
+        </div>
+      </form>
+    </section>
+  </main>
+
+  <footer>
+    Community-Based Digital Literacy &amp; Skill Development · Aligned with Digital India &amp; SDG 4 / 8 / 10
+  </footer>
+
+  <script>
+    const i18n = {
+      en: {
+        pill: "Digital India · Community-Led Inclusion",
+        heroTitle: "Community Digital Literacy for the Development of India",
+        heroSub: "Practical, local-language guidance for safe UPI payments, government portals, cyber fraud prevention, and neighborhood skill hubs.",
+        ctaSim: "Try UPI Scam Simulator",
+        ctaPrint: "Print Cheat Sheet"
+      },
+      hi: {
+        pill: "डिजिटल इंडिया · सामुदायिक समावेश",
+        heroTitle: "भारत के विकास के लिए सामुदायिक डिजिटल साक्षरता",
+        heroSub: "सुरक्षित UPI भुगतान, सरकारी पोर्टल, साइबर ठगी से बचाव और स्थानीय भाषाओं में व्यावहारिक मार्गदर्शन।",
+        ctaSim: "UPI स्कैम सिम्युलेटर आज़माएं",
+        ctaPrint: "चीट शीट प्रिंट करें"
+      },
+      mr: {
+        pill: "डिजिटल इंडिया · समुदाय-आधारित साक्षरता",
+        heroTitle: "भारताच्या विकासासाठी सामुदायिक डिजिटल साक्षरता",
+        heroSub: "सुरक्षित UPI व्यवहार, शासकीय पोर्टल, सायबर फसवणुकीपासून बचाव आणि स्थानिक भाषेतील सोपे मार्गदर्शन।",
+        ctaSim: "UPI स्कॅम सिम्युलेटर पहा",
+        ctaPrint: "चीट शीट प्रिंट करा"
+      }
+    };
+
+    document.querySelectorAll(".lang-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".lang-btn").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        const dict = i18n[btn.dataset.lang];
+        document.querySelectorAll("[data-i18n]").forEach(el => {
+          const key = el.getAttribute("data-i18n");
+          if (dict[key]) el.textContent = dict[key];
+        });
+      });
+    });
+
+    const scenarios = [
+      { tag: "UPI Refund Trap", msg: "Buyer sends a QR/PIN request saying 'Enter your UPI PIN to receive ₹500 refund'.", isSafe: false, why: "Entering a UPI PIN ALWAYS sends money—never receives it." },
+      { tag: "APK Install Link", msg: "WhatsApp message from unknown number: 'Install RTO_Challan.apk to avoid fine.'", isSafe: false, why: "Never install APK files from messages; verify on official portals." },
+      { tag: "Merchant QR", msg: "At a local shop, you scan the displayed QR, confirm the shop name, and enter PIN to pay ₹120.", isSafe: true, why: "Verifying the payee name before sending a known purchase amount is standard safe practice." }
+    ];
+    let activeScenario = 0;
+
+    function renderScenarioTabs() {
+      const wrap = document.getElementById("scenario-tabs");
+      wrap.innerHTML = "";
+      scenarios.forEach((s, i) => {
+        const b = document.createElement("button");
+        b.type = "button";
+        b.className = "tab" + (i === activeScenario ? " active" : "");
+        b.textContent = `Case ${i + 1}`;
+        b.onclick = () => { activeScenario = i; renderScenario(); };
+        wrap.appendChild(b);
+      });
+    }
+    function renderScenario() {
+      renderScenarioTabs();
+      const s = scenarios[activeScenario];
+      document.getElementById("sc-tag").textContent = s.tag;
+      document.getElementById("sc-msg").textContent = s.msg;
+      const fb = document.getElementById("sc-feedback");
+      fb.className = "feedback";
+      fb.textContent = "";
+    }
+    function answerScenario(choseSafe) {
+      const s = scenarios[activeScena

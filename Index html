@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Community-Based Digital Literacy &amp; Skill Development</title>
+  <!-- Google Fonts: Inter & Plus Jakarta Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            cream: '#FDF8F0',
+            'cream-dark': '#F4EBD9',
+            terracotta: '#D96B43',
+            'terracotta-dark': '#B85430',
+            amber: '#F0B35E',
+            sage: '#7CB38E',
+            teal: '#2E7D82',
+            espresso: '#3D2C24',
+            'espresso-muted': '#6B564A',
+          },
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            display: ['Plus Jakarta Sans', 'Inter', 'sans-serif'],
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    body {
+      background-color: #FDF8F0;
+      color: #3D2C24;
+      font-family: 'Inter', sans-serif;
+    }
+    h1, h2, h3, h4 {
+      font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
+    }
+    .bar-fill {
+      transition: width 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .pathway-panel {
+      animation: fadeIn 0.35s ease;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+<body class="bg-cream text-espresso antialiased selection:bg-amber/40 selection:text-espresso">
+
+  <!-- Sticky Top Navigation Bar -->
+  <header class="sticky top-0 z-50 bg-cream/95 backdrop-blur-md border-b border-espresso/10 shadow-sm">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+      <a href="#overview" class="flex items-center gap-2.5 group">
+        <span class="w-9 h-9 rounded-xl bg-terracotta text-white flex items-center justify-center font-display font-extrabold text-lg shadow-sm group-hover:scale-105 transition-transform">
+          D
+        </span>
+        <span class="font-display font-bold text-espresso text-sm sm:text-base leading-tight">
+          Digital Literacy<br class="hidden sm:block" />
+          <span class="text-xs font-medium text-espresso-muted hidden sm:inline">Community Initiative</span>
+        </span>
+      </a>
+
+      <!-- Desktop Nav -->
+      <nav class="hidden md:flex items-center gap-1 lg:gap-2">
+        <a href="#overview" class="px-3 py-2 rounded-lg text-sm font-medium text-espresso hover:bg-cream-dark hover:text-terracotta transition">Overview</a>
+        <a href="#problem" class="px-3 py-2 rounded-lg text-sm font-medium text-espresso hover:bg-cream-dark hover:text-terracotta transition">Problem</a>
+        <a href="#solutions" class="px-3 py-2 rounded-lg text-sm font-medium text-espresso hover:bg-cream-dark hover:text-terracotta transition">Solutions</a>
+        <a href="#pathway" class="px-3 py-2 rounded-lg text-sm font-medium text-espresso hover:bg-cream-dark hover:text-terracotta transition">Pathway</a>
+        <a href="#survey" class="px-3 py-2 rounded-lg text-sm font-medium text-espresso hover:bg-cream-dark hover:text-terracotta transition">Survey</a>
+        <a href="#results" class="px-3 py-2 rounded-lg text-sm font-medium text-espresso hover:bg-cream-dark hover:text-terracotta transition">Results</a>
+        <a href="#report" class="px-3 py-2 rounded-lg text-sm font-medium text-espresso hover:bg-cream-dark hover:text-terracotta transition">Report</a>
+      </nav>
+
+      <!-- Mobile Menu Toggle -->
+      <button id="mobileMenuBtn" class="md:hidden p-2 rounded-lg text-espresso hover:bg-cream-dark transition" aria-label="Toggle Menu">
+        <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+        </svg>
+      </button>
+    </div>
+
+    <!-- Mobile Nav Drawer -->
+    <div id="mobileMenu" class="hidden md:hidden border-t border-espresso/10 bg-cream px-4 py-3 space-y-1">
+      <a href="#overview" class="block px-3 py-2 rounded-lg text-sm font-medium text-espresso hover:bg-cream-dark">Overview</a>
+      <a href="#problem" class="block px-3 py-2 rounded-lg text-sm font-medium text-espresso hover:bg-cream-dark">Problem</a>
+      <a href="#solutions" class="block px-3 py-2 rounded-lg text-sm font-medium text-espresso hover:bg-cream-dark">Solutions</a>
+      <a href="#pathway" class="block px-3 py-2 rounded-lg text-sm font-medium text-espresso hover:bg-cream-dark">Pathway</a>
+      <a href="#survey" class="block px-3 py-2 rounded-lg text-sm font-medium text-espresso hover:bg-cream-dark">Survey</a>
+      <a href="#results" class="block px-3 py-2 rounded-lg text-sm font-medium text-espresso hover:bg-cream-dark">Results</a>
+      <a href="#report" class="block px-3 py-2 rounded-lg text-sm font-medium text-espresso hover:bg-cream-dark">Report</a>
+    </div>
+  </header>
+
+  <main>
+    <!-- 1. Hero / Title Section -->
+    <section id="overview" class="relative overflow-hidden py-14 sm:py-20 lg:py-24">
+      <!-- Subtle warm decorative blobs -->
+      <div class="pointer-events-none absolute -top-24 -right-24 w-96 h-96 rounded-full bg-amber/25 blur-3xl"></div>
+      <div class="pointer-events-none absolute bottom-0 -left-24 w-80 h-80 rounded-full bg-sage/25 blur-3xl"></div>
+
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative">
+        <div class="grid lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+          <div class="lg:col-span-7 space-y-6">
+            <span class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-amber/25 text-espresso font-semibold text-xs sm:text-sm tracking-wide">
+              <span class="w-2 h-2 rounded-full bg-terracotta"></span>
+              Community Action Project
+            </span>
+            <h1 class="text-3xl sm:text-5xl lg:text-[3.35rem] font-extrabold text-espresso leading-[1.12] tracking-tight">
+              Community-Based <span class="text-terracotta">Digital Literacy</span> and Skill Development
+            </h1>
+            <p class="text-lg sm:text-xl text-espresso-muted max-w-2xl leading-relaxed">
+              Bringing everyone online, one neighbourhood at a time. Empowering women, elders, and first-generation learners with local-language, hands-on digital confidence.
+            </p>
+
+            <!-- Presenter Card -->
+            <div class="bg-white/90 border border-espresso/10 rounded-2xl p-5 shadow-md max-w-2xl">
+              <p class="text-xs font-bold uppercase tracking-wider text-teal mb-3">Presented By</p>
+              <div class="grid grid-cols-2 sm:grid-cols-3 gap-4 text-sm">
+                <div>
+                  <p class="text-xs text-espresso-muted">Name</p>
+                  <p class="font-bold text-espresso">Gurlab Singh Chima</p>
+                </div>
+                <div>
+                  <p class="text-xs text-espresso-muted">Semester</p>
+                  <p class="font-bold text-espresso">1</p>
+                </div>
+                <div>
+                  <p class="text-xs text-espresso-muted">Division</p>
+                  <p class="font-bold text-espresso">IT D</p>
+                </div>
+                <div>
+                  <p class="text-xs text-espresso-muted">Roll No.</p>
+                  <p class="font-bold text-espresso">D-44</p>
+                </div>
+                <div class="col-span-2 sm:col-span-2">
+                  <p class="text-xs text-espresso-muted">ID No.</p>
+                  <p class="font-bold text-espresso">TU4F2627046</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="flex flex-wrap gap-3 pt-2">
+              <a href="#pathway" class="px-6 py-3 rounded-xl bg-terracotta hover:bg-terracotta-dark text-white font-semibold shadow-md transition">
+                Explore Skill Pathway
+              </a>
+              <a href="#survey" class="px-6 py-3 rounded-xl bg-white hover:bg-cream-dark text-espresso border border-espresso/15 font-semibold shadow-sm transition">
+                Take Feedback Survey
+              </a>
+            </div>
+          </div>
+
+          <!-- Warm Community SVG Illustration -->
+          <div class="lg:col-span-5">
+            <div class="bg-gradient-to-br from-amber/30 via-cream-dark to-sage/20 rounded-3xl p-6 sm:p-8 border border-espresso/10 shadow-lg">
+              <svg viewBox="0 0 420 320" class="w-full h-auto rounded-2xl" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Warm illustration of community members learning digital skills together">
+                <rect width="420" height="320" rx="20" fill="#FCEFD9" />
+                <!-- Sun -->
+                <circle cx="325" cy="82" r="56" fill="#F0B35E" opacity="0.35" />
+                <circle cx="325" cy="82" r="36" fill="#F0B35E" opacity="0.7" />
+                <!-- Rolling Hills -->
+                <path d="M0,220 Q120,165 240,220 T420,205 L420,320 L0,320 Z" fill="#F0C78E" />
+                <path d="M120,255 Q270,175 420,235 L420,320 L120,320 Z" fill="#E39E63" />
+                <!-- Person 1 -->
+                <rect x="65" y="168" width="48" height="68" rx="18" fill="#D96B43" />
+                <circle cx="89" cy="145" r="21" fill="#F1C29B" />
+                <path d="M68,142 Q89,115 110,142 Z" fill="#3D2C24" />
+                <!-- Person 2 -->
+                <rect x="135" y="176" width="44" height="60" rx="16" fill="#2E7D82" />
+                <circle cx="157" cy="154" r="19" fill="#E5B084" />
+                <path d="M138,150 Q157,128 176,150 Z" fill="#3D2C24" />
+                <!-- Person 3 -->
+                <rect x="215" y="162" width="52" height="74" rx="20" fill="#7CB38E" />
+                <circle cx="241" cy="138" r="21" fill="#F1C29B" />
+                <path d="M220,134 Q241,110 262,134 Z" fill="#1E293B" />
+                <!-- Person 4 -->
+                <rect x="290" y="176" width="44" height="60" rx="16" fill="#F0B35E" />
+                <circle cx="312" cy="154" r="19" fill="#C98F63" />
+                <path d="M293,150 Q312,128 331,150 Z" fill="#3D2C24" />
+                <!-- Laptop -->
+                <rect x="115" y="218" width="88" height="54" rx="7" fill="#3D2C24" />
+                <rect x="122" y="225" width="74" height="40" rx="4" fill="#FDF8F0" />
+                <rect x="131" y="236" width="38" height="6" rx="3" fill="#F0B35E" />
+                <rect x="131" y="248" width="52" height="6" rx="3" fill="#D96B43" />
+                <rect x="103" y="272" width="112" height="8" rx="4" fill="#6B564A" />
+                <!-- Smartphone -->
+                <rect x="262" y="228" width="36" height="58" rx="7" fill="#3D2C24" />
+                <rect x="267" y="234" width="26" height="46" rx="4" fill="#FDF8F0" />
+                <circle cx="280" cy="257" r="7" fill="#D96B43" />
+              </svg>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. What is Digital Literacy? -->
+    <section class="py-16 bg-cream-dark/60 border-y border-espresso/10">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="max-w-3xl mb-10">
+          <p class="text-sm font-bold uppercase tracking-wider text-teal mb-2">Foundation for Learning, Work &amp; Civic Life</p>
+          <h2 class="text-3xl sm:text-4xl font-extrabold text-espresso mb-4">What is Digital Literacy?</h2>
+          <p class="text-base sm:text-lg text-espresso-muted leading-relaxed">
+            Digital literacy is the ability to find, evaluate, create and communicate information using digital devices and the internet safely and confidently. Community-based programmes deliver this learning locally, in trusted spaces, in the learners' own language.
+          </p>
+        </div>
+
+        <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
+          <div class="bg-white rounded-2xl p-6 border border-espresso/10 shadow-sm hover:shadow-md transition">
+            <div class="w-12 h-12 rounded-xl bg-terracotta/15 text-terracotta flex items-center justify-center mb-4 font-bold text-xl">1</div>
+            <h3 class="text-lg font-bold text-espresso mb-2">Basic Skills</h3>
+            <p class="text-sm text-espresso-muted">Using a phone, email, and browsing the internet with confidence.</p>
+          </div>
+          <div class="bg-white rounded-2xl p-6 border border-espresso/10 shadow-sm hover:shadow-md transition">
+            <div class="w-12 h-12 rounded-xl bg-teal/15 text-teal flex items-center justify-center mb-4 font-bold text-xl">2</div>
+            <h3 class="text-lg font-bold text-espresso mb-2">Everyday Services</h3>
+            <p class="text-sm text-espresso-muted">UPI payments, government portals, and telehealth access.</p>
+          </div>
+          <div class="bg-white rounded-2xl p-6 border border-espresso/10 shadow-sm hover:shadow-md transition">
+            <div class="w-12 h-12 rounded-xl bg-sage/20 text-emerald-800 flex items-center justify-center mb-4 font-bold text-xl">3</div>
+            <h3 class="text-lg font-bold text-espresso mb-2">Safety</h3>
+            <p class="text-sm text-espresso-muted">Spotting scams, avoiding fraud, and protecting personal privacy.</p>
+          </div>
+          <div class="bg-white rounded-2xl p-6 border border-espresso/10 shadow-sm hover:shadow-md transition">
+            <div class="w-12 h-12 rounded-xl bg-amber/30 text-espresso flex items-center justify-center mb-4 font-bold text-xl">4</div>
+            <h3 class="text-lg font-bold text-espresso mb-2">Career Skills</h3>
+            <p class="text-sm text-espresso-muted">Office tools, freelancing, and e-commerce for livelihood growth.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. Problem Statement & Key Barriers -->
+    <section id="problem" class="py-16 sm:py-20">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="max-w-4xl mb-12">
+          <p class="text-sm font-bold uppercase tracking-wider text-terracotta mb-2">Understanding the Need</p>
+          <h2 class="text-3xl sm:text-4xl font-extrabold text-espresso mb-4">Problem Statement</h2>
+          <p class="text-base sm:text-lg text-espresso-muted leading-relaxed bg-white p-6 rounded-2xl border-l-4 border-terracotta shadow-sm">
+            Many people in low-income, rural and semi-urban communities, especially women, elders and first-generation learners, have access to smartphones but lack the skills, confidence and guidance to use digital tools safely and productively. This limits their access to education, jobs, financial services and government benefits, and leaves them open to online fraud.
+          </p>
+        </div>
+
+        <!-- 3 Gap Cards -->
+        <div class="grid md:grid-cols-3 gap-6 mb-14">
+          <div class="bg-teal/10 border border-teal/25 rounded-2xl p-6">
+            <h3 class="text-xl font-bold text-teal mb-2">Access Gap</h3>
+            <p class="text-sm text-espresso leading-relaxed">Devices and data exist, but training does not reach the people who need it most.</p>
+          </div>
+          <div class="bg-amber/20 border border-amber/40 rounded-2xl p-6">
+            <h3 class="text-xl font-bold text-espresso mb-2">Skills Gap</h3>
+            <p class="text-sm text-espresso leading-relaxed">Formal courses are costly, English-heavy and far from home, so learners drop out.</p>
+          </div>
+          <div class="bg-terracotta/10 border border-terracotta/25 rounded-2xl p-6">
+            <h3 class="text-xl font-bold text-terracotta-dark mb-2">Trust Gap</h3>
+            <p class="text-sm text-espresso leading-relaxed">Fear of fraud and of making mistakes keeps many from trying online services.</p>
+          </div>
+        </div>
+
+        <!-- 6 Numbered Barrier Cards -->
+        <h3 class="text-2xl font-bold text-espresso mb-6">Key Barriers Faced</h3>
+        <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
+          <div class="bg-white rounded-2xl p-5 border border-espresso/10 shadow-sm flex items-start gap-4">
+            <span class="w-10 h-10 shrink-0 rounded-full bg-terracotta text-white font-bold flex items-center justify-center">1</span>
+            <div>
+              <h4 class="font-bold text-espresso">Language</h4>
+              <p class="text-sm text-espresso-muted">Content mostly in English</p>
+            </div>
+          </div>
+          <div class="bg-white rounded-2xl p-5 border border-espresso/10 shadow-sm flex items-start gap-4">
+            <span class="w-10 h-10 shrink-0 rounded-full bg-amber text-espresso font-bold flex items-center justify-center">2</span>
+            <div>
+              <h4 class="font-bold text-espresso">Cost</h4>
+              <p class="text-sm text-espresso-muted">Courses, data and devices</p>
+            </div>
+          </div>
+          <div class="bg-white rounded-2xl p-5 border border-espresso/10 shadow-sm flex items-start gap-4">
+            <span class="w-10 h-10 shrink-0 rounded-full bg-teal text-white font-bold flex items-center justify-center">3</span>
+            <div>
+              <h4 class="font-bold text-espresso">Time</h4>
+              <p class="text-sm text-espresso-muted">Work and household duties</p>
+            </div>
+          </div>
+          <div class="bg-white rounded-2xl p-5 border border-espresso/10 shadow-sm flex items-start gap-4">
+            <span class="w-10 h-10 shrink-0 rounded-full bg-sage text-espresso font-bold flex items-center justify-center">4</span>
+            <div>
+              <h4 class="font-bold text-espresso">Awareness</h4>
+              <p class="text-sm text-espresso-muted">Not knowing what is useful</p>
+            </div>
+          </div>
+          <div class="bg-white rounded-2xl p-5 border border-espresso/10 shadow-sm flex items-start gap-4">
+            <span class="w-10 h-10 shrink-0 rounded-full bg-terracotta text-white font-bold flex items-center justify-center">5</span>
+            <div>
+              <h4 class="font-bold text-espresso">Confidence</h4>
+              <p class="text-sm text-espresso-muted">Fear of mistakes and scams</p>
+            </div>
+          </div>
+          <div class="bg-white rounded-2xl p-5 border border-espresso/10 shadow-sm flex items-start gap-4">
+            <span class="w-10 h-10 shrink-0 rounded-full bg-teal text-white font-bold flex items-center justify-center">6</span>
+            <div>
+              <h4 class="font-bold text-espresso">Trainers</h4>
+              <p class="text-sm text-espresso-muted">Few local, patient teachers</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. Proposed Solutions -->
+    <section id="solutions" class="py-16 bg-cream-dark/60 border-y border-espresso/10">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="max-w-3xl mb-10">
+          <p class="text-sm font-bold uppercase tracking-wider text-teal mb-2">Actionable Approach</p>
+          <h2 class="text-3xl sm:text-4xl font-extrabold text-espresso mb-3">Proposed Solutions</h2>
+          <p class="text-base sm:text-lg text-espresso-muted">A community-owned, learn-by-doing model built around trust, local language, and hands-on confidence.</p>
+        </div>
+
+        <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+          <div class="bg-white rounded-2xl p-6 border border-espresso/10 shadow-sm hover:-translate-y-0.5 transition">
+            <span class="inline-block px-3 py-1 rounded-full bg-terracotta/15 text-terracotta text-xs font-bold mb-3">Mentorship</span>
+            <h3 class="text-lg font-bold text-espresso mb-2">Digital Saathi Volunteer
